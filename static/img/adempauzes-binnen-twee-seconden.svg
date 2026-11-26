@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="260" viewBox="0 0 480 260" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<rect width="480" height="260" rx="20" fill="#FFFDF8"/>
+<text x="32" y="46" font-size="24" font-weight="700" fill="#0B2A2F">Wanneer vielen de adempauzes</text>
+<text x="32" y="75" font-size="24" font-weight="700" fill="#0B2A2F">bij korte filmpjes?</text>
+<text x="32" y="106" font-size="16" fill="#3F5A5E">Aandeel van de geregistreerde adempauzes</text>
+<rect x="32" y="124" width="260" height="64" rx="12" fill="#1D5B63"/>
+<rect x="292" y="124" width="156" height="64" rx="12" fill="#EDE5D3"/>
+<rect x="272" y="124" width="30" height="64" fill="#1D5B63"/>
+<rect x="292" y="124" width="22" height="64" fill="#EDE5D3"/>
+<text x="50" y="168" font-size="34" font-weight="700" fill="#F4EFE3">65%</text>
+<text x="326" y="168" font-size="34" font-weight="700" fill="#0B2A2F">35%</text>
+<text x="32" y="218" font-size="16" font-weight="700" fill="#0B2A2F">binnen 2 seconden</text>
+<text x="32" y="239" font-size="16" font-weight="700" fill="#0B2A2F">na een nieuw filmpje</text>
+<text x="326" y="218" font-size="16" font-weight="700" fill="#3F5A5E">overige</text>
+<text x="326" y="239" font-size="16" font-weight="700" fill="#3F5A5E">adempauzes</text>
+</svg>
