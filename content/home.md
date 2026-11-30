@@ -7,6 +7,7 @@ description: Digitale dagplanning, tv-ondersteuning, spellen en video's, volledi
 summary: MW DigiKracht ontwikkelt vanuit de zorgpraktijk persoonlijke digitale ondersteuning voor mensen met autisme en/of een verstandelijke beperking. Van een overzichtelijke dagplanning tot een toegankelijk tv-scherm of een activiteit met eenvoudige bediening: de mogelijkheden, interesses en ondersteuningsbehoeften van de persoon bepalen de oplossing.
 date: 2026-11-17
 updated: 2026-11-26
+hero_lead: Rustig, duidelijk en op maat. Een persoonlijk scherm op de tv, een dagplanning in beeld of een korte video.
 ---
 ## Veelgestelde vragen
 

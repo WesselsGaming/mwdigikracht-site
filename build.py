@@ -455,6 +455,17 @@ def solution_card(p):
             + f'<span class="card__more" aria-hidden="true">Lees meer {icon("arrow", 18)}</span></article>')
 
 
+def solution_row(p, i):
+    st = status_of(p)
+    tag = f'<p class="row__tag"><span class="tag tag--status">{esc(st.capitalize())}</span></p>' if st else ''
+    title = esc(p.get('nav_title', p['h1']))
+    flip = ' row--flip' if i % 2 else ''
+    return (f'<article class="row{flip}"><div class="row__vis">{VISUALS[p["visual"]]()}</div>'
+            f'<div class="row__txt"><span class="card__icon card__icon--lg">{icon(p.get("icon", "sliders"), 36)}</span>'
+            f'<h3>{title}</h3><p class="row__lead">{esc(p.get("card", p["description"]))}</p>{tag}'
+            f'<p><a class="btn btn--ghost" href="{p["path"]}">Lees meer<span class="vh"> over {title}</span></a></p></div></article>')
+
+
 def cta_card():
     if PRE:
         return ('<div class="card card--cta"><h3>Wat komt eraan?</h3><p>Maatwerk volgt zodra mijn onderneming is ingeschreven. Lees wat er binnenkort bij komt.</p>'
@@ -593,45 +604,43 @@ def home_main(p, ctx):
     _, faq, _ = split_faq(subst(p['body']))
     faq_html, faq_plain = faq_block(faq, path, split_intro='Korte antwoorden over wat MW DigiKracht doet, voor wie het is en hoe het werkt.')
     auds = ''.join(audience_card(a) for a in ctx['audiences'])
-    sols = ''.join(solution_card(s) for s in ctx['solutions']) + cta_card()
+    sol_rows = [s for s in ctx['solutions'] if s.get('visual') in VISUALS and s.get('visual') != 'maatwerk']
+    rows = ''.join(solution_row(s, i) for i, s in enumerate(sol_rows))
+    maat = next((s for s in ctx['solutions'] if s.get('visual') == 'maatwerk'), None)
+    maat_btn = f'<p><a class="btn btn--gold" href="{maat["path"]}">Lees over maatwerk</a></p>' if maat else ''
     soon = ('<section class="section section--tight" aria-labelledby="h-binnenkort"><div class="container"><div class="soon"><div><p class="eyebrow">Binnenkort</p><h2 id="h-binnenkort">Wat komt eraan?</h2>'
             '<p>MW DigiKracht is in opbouw. Er komen steeds meer artikelen in de kennisbank. Zodra mijn onderneming is ingeschreven, volgt ook digitale ondersteuning op maat.</p></div>'
             '<p><a class="btn btn--gold" href="/binnenkort/">Bekijk wat eraan komt</a></p></div></div></section>') if PRE else ''
     arts = ''.join(article_card(a) for a in ctx['articles'][:3])
-    ck = lambda t: f'<li>{icon("check", 22)}<span>{t}</span></li>'
+    h1_html = esc(p["h1"]).replace('op maat', '<span class="hl">op maat</span>', 1)
+    hero_lead = inline(p.get("hero_lead") or p["summary"], path)
+    pillar = lambda ic, t: f'<li><span class="pillars__ic">{icon(ic, 36)}</span><span>{t}</span></li>'
     html_ = f'''
 <section class="hero" aria-labelledby="h1"><div class="container hero__grid"><div>
 <p class="eyebrow">Voor mensen met autisme of een verstandelijke beperking</p>
-<h1 id="h1">{esc(p["h1"])}</h1>
-<p class="lead">{inline(p["summary"], path)}</p>
-<div class="btn-row"><a class="btn btn--gold" href="/oplossingen/">Bekijk de oplossingen</a><a class="btn btn--ghost" href="/contact/">Neem contact op</a></div>
-<ul class="ticks"><li>{icon("check", 20)}Persoonlijk en op maat</li><li>{icon("check", 20)}Rustig en duidelijk</li><li>{icon("check", 20)}Een mens houdt de controle</li></ul>
-</div><div>{v_tv()}<p class="caption">Voorbeeldscherm met een fictieve gebruiker.</p></div></div></section>
+<h1 id="h1">{h1_html}</h1>
+<p class="lead">{hero_lead}</p>
+<div class="btn-row"><a class="btn btn--gold" href="/oplossingen/">Bekijk de oplossingen</a><a class="btn btn--ondark" href="/contact/">Neem contact op</a></div>
+</div><div>{v_tv()}<p class="caption">Voorbeeldscherm met een fictieve gebruiker.</p></div></div>
+<a class="hero__scroll" href="#h-wie"><span class="vh">Naar de rest van de pagina</span>{icon("chevron", 26)}</a></section>
 
-<section class="section section--tight section--features" aria-labelledby="h-kenmerken"><div class="container">
-<h2 id="h-kenmerken" class="features__title">Wat MW DigiKracht anders maakt</h2>
-<ul class="features">
-<li><span class="card__icon">{icon("heart", 22)}</span><h3>Vanuit de zorgpraktijk</h3><p>Ontwikkeld met kennis van autisme en ervaring in de zorg.</p></li>
-<li><span class="card__icon">{icon("gamepad", 22)}</span><h3>Toegankelijke bediening</h3><p>Eenvoudige bediening staat voorop. Grote, fysieke knoppen worden onderzocht en in de praktijk getest, van één knop tot twee, vier of meer.</p></li>
-<li><span class="card__icon">{icon("shield", 22)}</span><h3>Lokaal en privacybewust</h3><p>Waar mogelijk lokaal. Functies die internet nodig hebben, zoals het actuele weer of YouTube-video's, werken alleen online.</p></li>
-<li><span class="card__icon">{icon("sliders", 22)}</span><h3>Persoonlijke afstemming</h3><p>Vorm, bediening, tempo, taal, beelden en prikkels passen bij de persoon.</p></li></ul>
-</div></section>
+<section class="section section--tight" aria-label="Waar MW DigiKracht voor staat"><div class="container"><ul class="pillars">
+{pillar("heart", "Vanuit de zorgpraktijk")}{pillar("leaf", "Rustig en duidelijk")}{pillar("check", "Een mens houdt de controle")}{pillar("shield", "Zorgvuldig met privacy")}
+</ul></div></section>
 
-<section class="section section--tight" aria-labelledby="h-wie"><div class="container">
-<div class="section__head"><p class="eyebrow">Voor wie</p><h2 id="h-wie">Voor iedereen die betrokken is bij zorg en ondersteuning</h2><p>Kies waar je je het meest in herkent. Overal vind je uitleg in gewone taal.</p></div>
-<div class="grid">{auds}</div></div></section>
+<section class="section" aria-labelledby="h-wie"><div class="container">
+<div class="section__head"><p class="eyebrow">Voor wie</p><h2 id="h-wie">Voor iedereen die betrokken is bij zorg en ondersteuning</h2></div>
+<div class="grid grid--3 cards-big">{auds}</div></div></section>
 
-<section class="section" aria-labelledby="h-oplossingen"><div class="container">
-<div class="section__head"><p class="eyebrow">Oplossingen</p><h2 id="h-oplossingen">Digitale ondersteuning voor het dagelijks leven</h2><p>Vijf vormen van ondersteuning. Alles wordt op maat gemaakt, ook als er iets tussen zit of iets ontbreekt.</p></div>
-<div class="grid">{sols}</div>
-<p style="margin-top:28px"><a class="btn btn--ghost" href="/oplossingen/">Alle oplossingen</a></p></div></section>
+<section class="section section--sand" aria-labelledby="h-oplossingen"><div class="container">
+<div class="section__head"><p class="eyebrow">Oplossingen</p><h2 id="h-oplossingen">Digitale ondersteuning voor het dagelijks leven</h2></div>
+<div class="rows">{rows}</div>
+<p class="rows__all"><a class="btn btn--ghost" href="/oplossingen/">Alle oplossingen</a></p></div></section>
 
-<section class="section section--sand" aria-labelledby="h-maat"><div class="container">
-<div class="section__head"><p class="eyebrow">Op maat</p><h2 id="h-maat">Alles op maat: in wat je nodig hebt én in hoe je het gebruikt</h2></div>
-<div class="duo">
-<div class="duo__item"><h3>{icon("target", 28)}Op maat in wat je nodig hebt</h3><ul class="checks">{ck("Welke momenten of taken lastig zijn")}{ck("Welke stappen erbij horen")}{ck("Welke taal, beelden en geluiden passen")}{ck("Welk tempo en hoeveel informatie prettig is")}</ul></div>
-<div class="duo__item"><h3>{icon("sliders", 28)}Op maat in hoe je het gebruikt</h3><ul class="checks">{ck("Op de tv in de woonkamer of op de groep")}{ck("Met één of meer grote, fysieke knoppen (nog in ontwikkeling)")}{ck("Als korte video in de eigen omgeving")}{ck("Op vaste tijden of op eigen verzoek")}</ul></div></div>
-<p class="statement">Dezelfde vraag kan om een andere oplossing vragen. Daarom begin ik altijd met luisteren.</p></div></section>
+<section class="section" aria-labelledby="h-maat"><div class="container"><div class="row">
+<div class="row__vis">{v_maatwerk()}</div>
+<div class="row__txt"><p class="eyebrow">Op maat</p><h2 id="h-maat">Alles op maat: in wat je nodig hebt én in hoe je het gebruikt</h2>
+<p class="row__lead">Dezelfde vraag kan om een andere oplossing vragen. Daarom begin ik altijd met luisteren.</p>{maat_btn}</div></div></div></section>
 
 <section class="section section--dark" aria-labelledby="h-werkwijze"><div class="container">
 <div class="section__head"><p class="eyebrow">Werkwijze</p><h2 id="h-werkwijze">Van zorgvraag naar digitale oplossing</h2><p>Ik begin bij de vraag en de persoon, niet bij de techniek.</p></div>
@@ -642,20 +651,11 @@ def home_main(p, ctx):
 <li><h3>Meegroeien</h3><p>De oplossing past zich aan de persoon en de situatie aan, met een mens aan het stuur.</p></li></ol></div></section>
 
 <section class="section" aria-labelledby="h-kennis"><div class="container">
-<div class="section__head"><p class="eyebrow">Kennisbank</p><h2 id="h-kennis">Antwoorden op vragen die je echt stelt</h2><p>Praktische artikelen uit de zorgpraktijk, in gewone taal.</p></div>
-<div class="grid">{arts}</div>
-<p class="chips-label">Of bekijk de kennisbank per thema:</p><ul class="chips">{chip_links(ctx['themes'])}</ul>
-<p style="margin-top:28px"><a class="btn btn--ghost" href="/kennisbank/">Alle artikelen</a></p></div></section>
+<div class="section__head"><p class="eyebrow">Kennisbank</p><h2 id="h-kennis">Antwoorden op vragen die je echt stelt</h2></div>
+<div class="grid grid--3 cards-big">{arts}</div>
+<p class="rows__all"><a class="btn btn--ghost" href="/kennisbank/">Alle artikelen</a></p></div></section>
 
-{soon}<section class="section section--sand" aria-labelledby="h-uitgangspunten"><div class="container">
-<div class="section__head"><p class="eyebrow">Uitgangspunten</p><h2 id="h-uitgangspunten">Zo werk ik</h2></div>
-<div class="grid grid--4">
-<div class="card card--static"><span class="card__icon">{icon("users", 26)}</span><h3>De mens staat centraal</h3><p>De techniek past zich aan de persoon aan en niet andersom.</p></div>
-<div class="card card--static"><span class="card__icon">{icon("leaf", 26)}</span><h3>Rustig en duidelijk</h3><p>Weinig tegelijk, begrijpelijke taal en beelden.</p></div>
-<div class="card card--static"><span class="card__icon">{icon("check", 26)}</span><h3>Een mens houdt de controle</h3><p>Ook als AI meehelpt, kijkt een mens mee en beslist een mens.</p></div>
-<div class="card card--static"><span class="card__icon">{icon("shield", 26)}</span><h3>Zorgvuldig met privacy</h3><p>Herleidbare cliëntinformatie gebruik ik niet in externe AI-tools zonder toestemming.</p></div></div></div></section>
-
-<section class="section section--faq" aria-labelledby="faq"><div class="container">{faq_html}</div></section>
+{soon}<section class="section section--faq" aria-labelledby="faq"><div class="container">{faq_html}</div></section>
 {cta_band()}'''
     return html_, faq_plain
 
@@ -1142,6 +1142,7 @@ def route_key(path):
 def build_preview(rendered, css):
     def b64(p, mime):
         return f'data:{mime};base64,' + base64.b64encode((STATIC / p).read_bytes()).decode()
+    css = css.replace('url(/img/hero-motief.svg)', f'url({b64("img/hero-motief.svg", "image/svg+xml")})')
     css = css.replace('url(/fonts/inter-400.woff)', f'url({b64("fonts/inter-400.woff", "font/woff")})').replace('url(/fonts/inter-700.woff)', f'url({b64("fonts/inter-700.woff", "font/woff")})')
     mimes = {'.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml'}
     cache = {}
