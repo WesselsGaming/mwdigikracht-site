@@ -14,7 +14,9 @@ updated: 2026-11-26
 
 Ik ben Melvin Wessels, woonachtig in Horn (Limburg) en oprichter van MW DigiKracht. Ik ontwikkel digitale ondersteuning vanuit ervaring in de zorg en met kennis van autisme.
 
-[[Vul aan in 2 tot 4 zinnen: je functie of werkveld, hoeveel jaar ervaring, je opleiding, en wat de aanleiding was voor MW DigiKracht.]]
+Ik werk sinds 2004 in de gehandicaptenzorg. Ik begon met de BBL-opleiding verpleegkundige, werkte jarenlang op een woongroep met één-op-één begeleiding en rondde daarna de HBO-opleiding Social Work en de opleiding Management in de zorg af. Ik verdiepte me in autisme met het opleidingstraject van Autisme Centraal en volgde daarnaast scholingen in meerdere sectoren, waaronder de Yucelmethode, Een taal erbij en BrainBlocks. Ik ben coach Ontdekkend Kijken (Methode Heijkoop), werd autismetrainer en later ook methodiektrainer, en train en coach inmiddels op het gebied van autisme.
+
+In mijn werk zag ik hoe goed visualisaties werken voor mensen met autisme: de informatie is begrijpelijk, blijft behouden en kan op maat worden gemaakt. Dat bracht ik samen met mijn ervaring met video's en liedjes maken, en zo ontstond digitale ondersteuning op maat. Die zet ik nu in een pilot in de praktijk in, waar mogelijk samen met cliënten en hun netwerk. Alles wat ik maak komt voort uit vragen van cliënten of uit vragen die we in de praktijk steeds terugzien.
 
 ## Waarom MW DigiKracht?
 
