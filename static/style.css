@@ -408,7 +408,7 @@ html{font-size:112.5%}
 .cards-big .card{gap:16px;min-height:320px;padding:clamp(28px,3.4vw,44px);border-radius:28px}
 .cards-big .card__icon{width:76px;height:76px;border-radius:22px}
 .cards-big .card__icon .icon{width:38px;height:38px}
-.cards-big .card h3{font-size:clamp(1.5rem,1.1rem + 1.1vw,1.95rem)}
+.cards-big .card h3{font-size:clamp(1.4rem,1.05rem + .9vw,1.7rem)}
 .cards-big .card p{font-size:1.2rem;line-height:1.5}
 .cards-big .card .tags{margin-bottom:4px}
 .cards-big .card__more{font-size:1.15rem}
@@ -453,3 +453,17 @@ html{font-size:112.5%}
   .site-header .nav a{font-size:14.5px;padding:0 4px}
 }
 .hero::before{height:40%}
+
+/* subpagina's: dezelfde ruime stijl */
+.page-hero{position:relative;isolation:isolate;overflow:hidden}
+.page-hero::before{content:"";position:absolute;right:-4%;top:12%;bottom:0;width:58%;z-index:-1;background:url(/img/hero-motief.svg) right bottom/100% 100% no-repeat;opacity:.4;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+@media (max-width:900px){.page-hero::before{display:none}}
+.page-hero h1{font-size:clamp(2.1rem,1rem + 3.3vw,3.4rem);line-height:1.06}
+.page-hero .lead{max-width:36ch;font-size:clamp(1.3rem,1rem + 1vw,1.6rem);line-height:1.45}
+.page-hero .answer{font-size:1.25rem}
+.prose .btn{min-height:62px;padding:0 2.2rem;font-size:1.25rem;text-decoration:none}
+.prose h2{font-size:clamp(1.8rem,1.1rem + 2.2vw,2.6rem)}
+.layout{gap:clamp(32px,5vw,88px)}
+.page-hero{padding-bottom:clamp(56px,7vw,88px)}
+.page-hero + .section--tight{padding-top:clamp(48px,6vw,80px)}
+.page-hero__grid{row-gap:clamp(28px,6vw,48px)}

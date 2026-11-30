@@ -455,14 +455,16 @@ def solution_card(p):
             + f'<span class="card__more" aria-hidden="true">Lees meer {icon("arrow", 18)}</span></article>')
 
 
-def solution_row(p, i):
+def solution_row(p, i, h='h3'):
+    if p.get('visual') not in VISUALS:
+        return solution_card(p)
     st = status_of(p)
     tag = f'<p class="row__tag"><span class="tag tag--status">{esc(st.capitalize())}</span></p>' if st else ''
     title = esc(p.get('nav_title', p['h1']))
     flip = ' row--flip' if i % 2 else ''
     return (f'<article class="row{flip}"><div class="row__vis">{VISUALS[p["visual"]]()}</div>'
             f'<div class="row__txt"><span class="card__icon card__icon--lg">{icon(p.get("icon", "sliders"), 36)}</span>'
-            f'<h3>{title}</h3><p class="row__lead">{esc(p.get("card", p["description"]))}</p>{tag}'
+            f'<{h}>{title}</{h}><p class="row__lead">{esc(p.get("card", p["description"]))}</p>{tag}'
             f'<p><a class="btn btn--ghost" href="{p["path"]}">Lees meer<span class="vh"> over {title}</span></a></p></div></article>')
 
 
@@ -519,7 +521,7 @@ def cards_for(paths, ctx):
         if not q:
             continue
         out.append({'solution': solution_card, 'audience': audience_card, 'article': article_card}.get(q['kind'], solution_card)(q))
-    return '<div class="grid">' + ''.join(out) + '</div>'
+    return '<div class="grid grid--3 cards-big">' + ''.join(out) + '</div>'
 
 
 def faq_block(items, path, split_intro=None):
@@ -704,18 +706,17 @@ def generic_main(p, ctx):
             f'{"<div>" + vis_html + "</div>" if vis_html else ""}</div></div></section>')
     out = hero
     if k == 'list':
-        src = ctx['articles'] if p['list'] == 'articles' else ctx['solutions']
-        grid = '<div class="grid">' + ''.join((article_card if p['list'] == 'articles' else solution_card)(x) for x in src) + ('' if p['list'] == 'articles' else cta_card()) + '</div>'
-        list_h = 'Alle artikelen' if p['list'] == 'articles' else 'Alle oplossingen'
         if p['list'] == 'articles':
+            grid = '<div class="grid grid--3 cards-big">' + ''.join(article_card(x) for x in ctx['articles']) + '</div>'
             tiles = ''.join(theme_card(t, len(articles_in(t, ctx))) for t in ctx['themes'])
-            out += ('<section class="section section--tight" aria-labelledby="h-thema"><div class="container"><div class="section__head"><h2 id="h-thema">Kies een thema</h2>'
-                    '<p>Een artikel kan bij meer dan één thema horen. Het blijft altijd op één vast adres staan.</p></div>'
-                    f'<div class="grid">{tiles}</div></div></section>')
-        out += f'<section class="section section--tight" aria-labelledby="h-alle"><div class="container"><div class="section__head"><h2 id="h-alle">{list_h}</h2></div>{grid}</div></section>'
-        if p['list'] == 'articles':
-            out += ('<section class="section section--tight section--sand" aria-labelledby="h-wie"><div class="container"><div class="section__head"><h2 id="h-wie">Kies je ingang</h2><p>Waar herken je je het meest in?</p></div>'
+            out += ('<section class="section" aria-labelledby="h-thema"><div class="container"><div class="section__head"><h2 id="h-thema">Kies een thema</h2></div>'
+                    f'<div class="grid grid--3 cards-big">{tiles}</div></div></section>')
+            out += f'<section class="section section--sand" aria-labelledby="h-alle"><div class="container"><div class="section__head"><h2 id="h-alle">Alle artikelen</h2></div>{grid}</div></section>'
+            out += ('<section class="section" aria-labelledby="h-wie"><div class="container"><div class="section__head"><h2 id="h-wie">Kies je ingang</h2></div>'
                     + cards_for([a['path'] for a in ctx['audiences']], ctx) + '</div></section>')
+        else:
+            rows = ''.join(solution_row(x, i, 'h2') for i, x in enumerate(ctx['solutions']))
+            out += f'<section class="section section--sand" aria-label="Alle oplossingen"><div class="container"><div class="rows">{rows}</div></div></section>'
         out += cta_band(ghost=(p['list'] == 'articles'))
         return out, [], []
     # inhoud + zijbalk
@@ -768,9 +769,9 @@ def generic_main(p, ctx):
         arts = articles_in(p, ctx)
         others = ''.join(theme_card(t, len(articles_in(t, ctx))) for t in ctx['themes'] if t['path'] != path)
         out += (f'<section class="section section--tight" aria-labelledby="h-art"><div class="container"><div class="section__head"><h2 id="h-art">Artikelen in dit thema</h2></div>'
-                f'<div class="grid">{"".join(article_card(a) for a in arts)}</div></div></section>')
+                f'<div class="grid grid--3 cards-big">{"".join(article_card(a) for a in arts)}</div></div></section>')
         out += (f'<section class="section section--sand section--tight" aria-labelledby="h-th"><div class="container"><div class="section__head"><h2 id="h-th">Andere thema\'s</h2></div>'
-                f'<div class="grid">{others}</div></div></section>')
+                f'<div class="grid grid--3 cards-big">{others}</div></div></section>')
     if k in ('solution', 'article', 'audience', 'theme') or path == '/over-mij/':
         out += cta_band()
     return out, heads, faq_plain
