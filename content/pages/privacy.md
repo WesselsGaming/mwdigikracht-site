@@ -4,10 +4,10 @@ path: /privacyverklaring/
 title: Privacyverklaring
 h1: Privacyverklaring van MW DigiKracht
 description: Zo gaat MW DigiKracht om met persoonsgegevens: welke gegevens ik verwerk, waarom, hoe lang ik ze bewaar en welke rechten je hebt.
-summary: Op deze pagina lees je welke persoonsgegevens ik verwerk, waarom ik dat doe en welke rechten je hebt. Laatst bijgewerkt op 17 november 2026.
+summary: Op deze pagina lees je welke persoonsgegevens ik verwerk, waarom ik dat doe en welke rechten je hebt. Laatst bijgewerkt op 1 december 2026.
 nav_title: Privacyverklaring
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-01
 ---
 ## Wie is verantwoordelijk voor je gegevens?
 
@@ -16,7 +16,7 @@ MW DigiKracht, gevestigd in Horn (Limburg){{#live}}, KvK-nummer [[KvK-nummer]]{{
 ## Welke gegevens verwerk ik?
 
 - **Als je me mailt:** je e-mailadres, je naam en wat je zelf in je bericht zet.
-- **Als je de website bezoekt:** deze website gebruikt geen cookies en geen advertentie- of trackingdiensten. De partij die de website host (GitHub Pages) kan technische gegevens, zoals je IP-adres, tijdelijk vastleggen om de website te leveren en te beveiligen.
+- **Als je de website bezoekt:** deze website gebruikt geen cookies en geen advertentie- of trackingdiensten. De partij die de website host kan technische gegevens, zoals je IP-adres, tijdelijk vastleggen om de website te leveren en te beveiligen.
 - **Statistieken:** op dit moment gebruik ik geen bezoekersstatistieken. Als dat verandert, kies ik een privacyvriendelijke dienst en pas ik deze verklaring aan.
 
 ## Waarom verwerk ik gegevens?
